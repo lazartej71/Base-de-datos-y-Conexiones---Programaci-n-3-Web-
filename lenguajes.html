@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sección 1: cómo cada lenguaje de programación se conecta a una base de datos, y por qué HTTP, HTML y CSS no lo hacen directamente." />
+  <title>Lenguajes y conexión a BD · Programación 3</title>
+  <script>(function(){try{var t=localStorage.getItem("tp-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__logo">DB</span>
+        <span>Bases de Datos<span class="brand__sub">Programación 3</span></span>
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="lenguajes.html" class="is-active">Lenguajes</a></li>
+        <li><a href="motores.html">Motores &amp; ORMs</a></li>
+        <li><a href="codigo.html">Código</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+      </ul>
+      <button class="icon-btn theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <button class="icon-btn nav__burger" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow reveal">Sección 1</span>
+      <h1 class="reveal" data-delay="60">Lenguajes de programación y conexión a bases de datos</h1>
+      <p class="lead reveal" data-delay="120">
+        Cada lenguaje aborda la persistencia de datos de una manera distinta. Esta sección
+        describe, con precisión técnica, <strong>qué tipo de conexión</strong> utiliza cada uno,
+        <strong>qué drivers o librerías</strong> existen, la <strong>arquitectura</strong> de la
+        comunicación y un <strong>ejemplo conceptual</strong>. También aclara, de forma honesta,
+        el rol real de HTTP, HTML y CSS.
+      </p>
+    </div>
+  </header>
+
+  <div class="container section">
+    <div class="with-toc">
+      <aside class="toc" aria-label="Índice de la sección">
+        <h4>En esta página</h4>
+        <ul>
+          <li><a href="#intro">Introducción</a></li>
+          <li><a href="#arquitectura">Arquitectura general</a></li>
+          <li><a href="#c">C</a></li>
+          <li><a href="#cpp">C++</a></li>
+          <li><a href="#csharp">C#</a></li>
+          <li><a href="#javascript">JavaScript</a></li>
+          <li><a href="#java">Java</a></li>
+          <li><a href="#python">Python</a></li>
+          <li><a href="#http">HTTP (protocolo)</a></li>
+          <li><a href="#html-css">HTML y CSS</a></li>
+          <li><a href="#conclusion">Conclusión</a></li>
+        </ul>
+      </aside>
+
+      <main>
+        <section id="intro" class="stack reveal">
+          <h2>Introducción</h2>
+          <p>
+            La mayoría de las aplicaciones modernas necesita <strong>persistir información</strong>,
+            es decir, almacenarla de forma duradera en una base de datos. Para lograrlo, un lenguaje
+            de programación no se comunica directamente con los archivos del motor, sino a través de
+            una capa intermedia llamada <strong>driver</strong> (o conector). El driver traduce las
+            instrucciones del lenguaje al protocolo de red propio del motor y devuelve los resultados
+            en estructuras que el programa puede manipular.
+          </p>
+          <p>
+            A lo largo de esta sección se analizan seis lenguajes que <strong>sí acceden</strong> a
+            bases de datos (C, C++, C#, JavaScript, Java y Python) y tres tecnologías que <strong>no
+            son lenguajes de acceso a datos</strong> (HTTP, HTML y CSS), explicando en cada caso su
+            función verdadera dentro de la arquitectura de una aplicación.
+          </p>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="arquitectura" class="stack reveal">
+          <h2>Arquitectura general de una conexión</h2>
+          <p>
+            Independientemente del lenguaje, el flujo de comunicación con una base de datos sigue
+            siempre el mismo patrón de capas. Comprenderlo permite reconocer dónde encaja cada
+            driver y cada API:
+          </p>
+          <ol class="steps">
+            <li><strong>Aplicación / lenguaje.</strong> El programa expresa <em>qué</em> dato necesita mediante una API (ODBC, JDBC, ADO.NET, etc.).</li>
+            <li><strong>Driver / conector.</strong> Traduce esa petición al protocolo nativo del motor y gestiona la sesión.</li>
+            <li><strong>Motor (SGBD).</strong> Recibe la consulta SQL/NoSQL, la planifica, la ejecuta sobre los datos y produce un resultado.</li>
+            <li><strong>Resultado.</strong> Viaja de regreso por el driver y se entrega al programa como filas, objetos o documentos.</li>
+            <li><strong>Cierre.</strong> La conexión se libera (o se devuelve al <em>pool</em>) para no agotar recursos del servidor.</li>
+          </ol>
+          <div class="callout callout--note reveal">
+            <span class="callout__icon">🔗</span>
+            <p><strong>Cliente → Driver → Motor → Resultado.</strong> Esta cadena se repite en todos los lenguajes; lo que cambia es el nombre de la API y la librería concreta que implementa el driver.</p>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="c" class="stack reveal">
+          <span class="tag tag--lang">Lenguaje compilado</span>
+          <h2><i class="devicon-c-original colored"></i> C</h2>
+          <p>
+            C accede a las bases de datos mediante <strong>bibliotecas nativas en C</strong> provistas
+            por cada motor o por estándares de conexión genéricos. Al ser un lenguaje de bajo nivel,
+            el control es total pero también lo es la responsabilidad: la gestión de memoria y el
+            cierre de recursos son manuales.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <dl class="deflist">
+                <div><dt>Tipo de conexión</dt><dd>Llamadas a funciones de una librería C enlazada al programa.</dd></div>
+                <div><dt>Drivers/librerías</dt><dd><code>libpq</code> (PostgreSQL), <code>MySQL C API / libmysqlclient</code>, <code>SQLite C API</code>, <code>unixODBC</code> (genérico).</dd></div>
+                <div><dt>Arquitectura</dt><dd>Programa C → función de la librería → socket/protocolo del motor → motor.</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h4>Ejemplo conceptual (libpq, PostgreSQL)</h4>
+              <ol class="stack" style="padding-left:1.1em;">
+                <li><code>PQconnectdb("host=... dbname=...")</code> abre la conexión.</li>
+                <li><code>PQexec(conn, "SELECT * FROM usuarios")</code> envía la consulta.</li>
+                <li><code>PQgetvalue()</code> recorre las filas del resultado.</li>
+                <li><code>PQclear()</code> y <code>PQfinish()</code> liberan memoria y cierran.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="cpp" class="stack reveal">
+          <span class="tag tag--lang">Lenguaje compilado / OOP</span>
+          <h2><i class="devicon-cplusplus-plain colored"></i> C++</h2>
+          <p>
+            C++ puede usar las mismas APIs en C, pero además dispone de <strong>conectores orientados
+            a objetos</strong> que encapsulan la conexión, las sentencias y los resultados en clases,
+            reduciendo el manejo manual de recursos gracias a destructores y RAII.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <dl class="deflist">
+                <div><dt>Tipo de conexión</dt><dd>Objetos conector que envuelven el protocolo nativo del motor.</dd></div>
+                <div><dt>Drivers/librerías</dt><dd><code>MySQL Connector/C++</code>, <code>libpqxx</code> (PostgreSQL), <code>SQLiteCpp</code>, <code>SOCI</code>, <code>ODBC</code>.</dd></div>
+                <div><dt>Arquitectura</dt><dd>Programa C++ → objeto Connection/Statement → driver → motor.</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h4>Ejemplo conceptual (Connector/C++)</h4>
+              <ol class="stack" style="padding-left:1.1em;">
+                <li>Se obtiene un <code>Driver</code> y se crea una <code>Connection</code>.</li>
+                <li>Un <code>PreparedStatement</code> define la consulta con parámetros.</li>
+                <li><code>executeQuery()</code> devuelve un <code>ResultSet</code> iterable.</li>
+                <li>Los objetos se destruyen al salir de ámbito (RAII), cerrando la conexión.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="csharp" class="stack reveal">
+          <span class="tag tag--lang">Lenguaje gestionado (.NET)</span>
+          <h2><i class="devicon-csharp-plain colored"></i> C#</h2>
+          <p>
+            C# accede a datos a través de <strong>ADO.NET</strong>, la API de acceso a datos de la
+            plataforma .NET, o mediante el ORM <strong>Entity Framework</strong>, que mapea tablas a
+            clases. ADO.NET ofrece objetos estándar (<code>Connection</code>, <code>Command</code>,
+            <code>DataReader</code>) con un proveedor específico por motor.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <dl class="deflist">
+                <div><dt>Tipo de conexión</dt><dd>Proveedores de datos ADO.NET; opcionalmente ORM (Entity Framework).</dd></div>
+                <div><dt>Drivers/librerías</dt><dd><code>Microsoft.Data.SqlClient</code> (SQL Server), <code>Npgsql</code> (PostgreSQL), <code>MySqlConnector</code>, <code>System.Data.SQLite</code>.</dd></div>
+                <div><dt>Arquitectura</dt><dd>App C# → ADO.NET (Connection/Command) → proveedor → motor.</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h4>Ejemplo conceptual (ADO.NET)</h4>
+              <ol class="stack" style="padding-left:1.1em;">
+                <li><code>new SqlConnection(cadena)</code> + <code>Open()</code>.</li>
+                <li><code>SqlCommand</code> con consulta y <strong>parámetros</strong> (evita inyección).</li>
+                <li><code>ExecuteReader()</code> recorre filas; o <code>ExecuteNonQuery()</code> para INSERT/UPDATE.</li>
+                <li><code>using</code> garantiza el <code>Dispose()</code>/cierre automático.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="callout callout--info">
+            <span class="callout__icon">⌨️</span>
+            <p>El código completo y funcional de C# (ADO.NET y Entity Framework) está en la <a href="codigo.html#csharp">Sección 3 · Implementación</a>.</p>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="javascript" class="stack reveal">
+          <span class="tag tag--lang">Lenguaje interpretado</span>
+          <h2><i class="devicon-javascript-plain colored"></i> JavaScript (Node.js)</h2>
+          <p>
+            En el navegador, JavaScript <strong>no</strong> se conecta directamente a una base de
+            datos por razones de seguridad: lo hace a través de una API HTTP. En el servidor, con
+            <strong>Node.js</strong>, sí accede a motores mediante librerías que abren conexiones TCP
+            y suelen gestionar un <strong>pool de conexiones</strong> para reutilizarlas.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <dl class="deflist">
+                <div><dt>Tipo de conexión</dt><dd>Cliente asíncrono (callbacks/Promesas) sobre TCP; con <em>pooling</em>.</dd></div>
+                <div><dt>Drivers/librerías</dt><dd><code>pg</code> (PostgreSQL), <code>mysql2</code>, <code>better-sqlite3</code>, <code>mongodb</code>; ORMs como <code>Prisma</code> o <code>Sequelize</code>.</dd></div>
+                <div><dt>Arquitectura</dt><dd>Frontend → fetch/HTTP → API Node.js → driver (pool) → motor.</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h4>Ejemplo conceptual (pg con pool)</h4>
+              <ol class="stack" style="padding-left:1.1em;">
+                <li>Se crea un <code>Pool</code> con la configuración de conexión.</li>
+                <li><code>await pool.query('SELECT ... WHERE id = $1', [id])</code>.</li>
+                <li>El resultado llega en <code>result.rows</code> como objetos JS.</li>
+                <li>El pool reutiliza conexiones; se cierra con <code>pool.end()</code>.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="callout callout--info">
+            <span class="callout__icon">⌨️</span>
+            <p>En la <a href="codigo.html#javascript">Sección 3</a> se incluye el código de Node.js con pool y el consumo de una API <code>json-server</code> mediante <code>fetch</code> y <code>async/await</code>.</p>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="java" class="stack reveal">
+          <span class="tag tag--lang">Lenguaje compilado a bytecode (JVM)</span>
+          <h2><i class="devicon-java-plain colored"></i> Java</h2>
+          <p>
+            Java define un estándar universal de acceso a datos llamado <strong>JDBC</strong> (Java
+            Database Connectivity). El programa trabaja contra interfaces JDBC y carga un
+            <strong>driver</strong> concreto por motor; así, el mismo código puede apuntar a distintos
+            SGBD cambiando únicamente el driver y la URL de conexión.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <dl class="deflist">
+                <div><dt>Tipo de conexión</dt><dd>API estándar JDBC con driver intercambiable por motor.</dd></div>
+                <div><dt>Drivers/librerías</dt><dd>PostgreSQL JDBC, MySQL Connector/J, Oracle JDBC, SQLite JDBC; <em>pools</em> como HikariCP; ORMs como Hibernate/JPA.</dd></div>
+                <div><dt>Arquitectura</dt><dd>App Java → DriverManager/DataSource → driver JDBC → motor.</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h4>Ejemplo conceptual (JDBC)</h4>
+              <ol class="stack" style="padding-left:1.1em;">
+                <li><code>DriverManager.getConnection(url, user, pass)</code>.</li>
+                <li><code>PreparedStatement</code> con parámetros <code>?</code>.</li>
+                <li><code>executeQuery()</code> → <code>ResultSet</code> que se itera.</li>
+                <li><code>try-with-resources</code> cierra <code>Connection</code> y <code>Statement</code>.</li>
+              </ol>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="python" class="stack reveal">
+          <span class="tag tag--lang">Lenguaje interpretado</span>
+          <h2><i class="devicon-python-plain colored"></i> Python</h2>
+          <p>
+            Python estandariza el acceso a bases de datos relacionales mediante la especificación
+            <strong>DB-API 2.0</strong> (PEP 249). Cada motor tiene su librería que implementa esa API
+            con métodos comunes (<code>connect</code>, <code>cursor</code>, <code>execute</code>,
+            <code>fetch</code>), lo que homogeneiza el código entre motores.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <dl class="deflist">
+                <div><dt>Tipo de conexión</dt><dd>Objetos <code>connection</code> y <code>cursor</code> según DB-API 2.0.</dd></div>
+                <div><dt>Drivers/librerías</dt><dd><code>psycopg2</code> (PostgreSQL), <code>sqlite3</code> (incluido), <code>mysql-connector-python</code>, <code>PyMySQL</code>; ORM <code>SQLAlchemy</code>.</dd></div>
+                <div><dt>Arquitectura</dt><dd>App Python → DB-API (cursor) → driver → motor.</dd></div>
+              </dl>
+            </div>
+            <div class="card">
+              <h4>Ejemplo conceptual (psycopg2)</h4>
+              <ol class="stack" style="padding-left:1.1em;">
+                <li><code>conn = psycopg2.connect(...)</code> abre la conexión.</li>
+                <li><code>cur.execute("SELECT ... WHERE id = %s", (id,))</code> parametrizado.</li>
+                <li><code>cur.fetchall()</code> obtiene las filas como tuplas.</li>
+                <li><code>conn.commit()</code> confirma y <code>conn.close()</code> cierra.</li>
+              </ol>
+            </div>
+          </div>
+          <div class="callout callout--info">
+            <span class="callout__icon">⌨️</span>
+            <p>El código completo de Python con <code>psycopg2</code> y <code>sqlite3</code>, incluido el manejo de excepciones, está en la <a href="codigo.html#python">Sección 3</a>.</p>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="http" class="stack reveal">
+          <span class="tag tag--tool">Protocolo de capa de aplicación</span>
+          <h2>🌐 HTTP</h2>
+          <p>
+            <strong>HTTP (HyperText Transfer Protocol)</strong> es un <strong>protocolo de la capa de
+            aplicación</strong>, no un lenguaje de programación ni un mecanismo de acceso a datos. Su
+            función es <strong>transportar mensajes</strong> (peticiones y respuestas) entre un
+            <em>cliente</em> y un <em>servidor</em> bajo el modelo <strong>cliente-servidor</strong>.
+            Por sí solo, HTTP <u>no puede consultar una base de datos</u>.
+          </p>
+          <p>
+            En una arquitectura web típica, el navegador (cliente) envía una petición HTTP a una
+            <strong>API REST</strong>; es el <strong>backend</strong> —escrito en Java, C#, Python,
+            Node.js, etc.— quien, al recibir esa petición, utiliza su driver para consultar el motor.
+            El resultado se serializa (habitualmente en JSON) y viaja de vuelta como respuesta HTTP.
+          </p>
+          <div class="callout callout--warn">
+            <span class="callout__icon">⚠️</span>
+            <p>
+              <strong>Aclaración conceptual.</strong> HTTP <em>no accede</em> a la base de datos:
+              actúa como <strong>medio de transporte</strong>. La cadena real es:
+              <code>Cliente → HTTP → API/Backend → Driver → Motor</code>. Confundir el protocolo de
+              transporte con el acceso a datos es un error frecuente que este trabajo busca evitar.
+            </p>
+          </div>
+          <div class="card">
+            <h4>Flujo de una petición REST que termina en la base de datos</h4>
+            <ol class="steps">
+              <li>El cliente hace <code>GET /api/usuarios/5</code> por HTTP.</li>
+              <li>El servidor (backend) recibe la ruta y la interpreta.</li>
+              <li>El backend ejecuta <code>SELECT * FROM usuarios WHERE id = 5</code> vía su driver.</li>
+              <li>El motor devuelve la fila; el backend la convierte a JSON.</li>
+              <li>El servidor responde <code>200 OK</code> con el JSON por HTTP.</li>
+            </ol>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="html-css" class="stack reveal">
+          <span class="tag tag--tool">No son lenguajes de programación</span>
+          <h2><i class="devicon-html5-plain colored"></i> HTML y <i class="devicon-css3-plain colored"></i> CSS</h2>
+          <p>
+            <strong>HTML (HyperText Markup Language)</strong> es un <strong>lenguaje de marcado</strong>
+            cuyo propósito es <strong>estructurar semánticamente</strong> el contenido de un documento
+            (títulos, párrafos, listas, tablas, formularios). <strong>CSS (Cascading Style Sheets)</strong>
+            es un <strong>lenguaje de estilos</strong> que define la <strong>presentación visual</strong>
+            (colores, tipografía, disposición, animaciones).
+          </p>
+          <p>
+            Ninguno de los dos es un lenguaje de programación de propósito general: no poseen lógica
+            de control completa para describir algoritmos arbitrarios, y <strong>no se conectan a bases
+            de datos</strong>. Su rol comienza <em>después</em> de que los datos ya fueron consultados
+            y procesados por el backend: el servidor genera (o el frontend rellena) el HTML con esos
+            datos, y CSS los presenta de forma legible para el usuario.
+          </p>
+          <div class="grid grid--2">
+            <div class="card">
+              <div class="card__icon"><i class="devicon-html5-plain colored"></i></div>
+              <h3>HTML — Estructura</h3>
+              <p>Describe <em>qué</em> es cada elemento (un encabezado, una tabla, un formulario). Aporta significado y accesibilidad, pero no procesa ni almacena datos.</p>
+            </div>
+            <div class="card">
+              <div class="card__icon"><i class="devicon-css3-plain colored"></i></div>
+              <h3>CSS — Presentación</h3>
+              <p>Describe <em>cómo</em> se ve el contenido. Controla diseño y experiencia visual, sin capacidad alguna de acceso a datos.</p>
+            </div>
+          </div>
+          <div class="callout callout--warn">
+            <span class="callout__icon">📝</span>
+            <p>
+              <strong>Honestidad técnica.</strong> Atribuir a HTML o CSS la capacidad de “conectarse a
+              una base de datos” es incorrecto. Son tecnologías de <strong>presentación de datos ya
+              procesados</strong>; quien obtiene esos datos es un lenguaje de programación a través de
+              su driver, transportados por HTTP hacia la interfaz.
+            </p>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="conclusion" class="stack reveal">
+          <h2>Conclusión</h2>
+          <p>
+            Los lenguajes de programación de propósito general —C, C++, C#, JavaScript (en Node.js),
+            Java y Python— acceden a las bases de datos mediante <strong>drivers o APIs</strong> que
+            implementan siempre el mismo patrón: <em>abrir conexión, ejecutar consulta, procesar
+            resultados y cerrar</em>. Lo que distingue a cada uno es la API estándar (ODBC, JDBC,
+            ADO.NET, DB-API) y la librería concreta del motor.
+          </p>
+          <p>
+            HTTP, en cambio, es un <strong>protocolo de transporte</strong> que comunica cliente y
+            servidor pero no consulta datos; y HTML y CSS son tecnologías de <strong>estructura y
+            presentación</strong> que muestran información ya obtenida. Distinguir con claridad estas
+            categorías —lenguaje, protocolo, marcado y estilo— es la base para diseñar correctamente
+            la arquitectura de cualquier aplicación con persistencia de datos.
+          </p>
+          <div class="btn-row" style="justify-content:flex-start;">
+            <a href="motores.html" class="btn btn--primary">Siguiente: Motores &amp; ORMs →</a>
+            <a href="codigo.html" class="btn btn--ghost">Ver el código real</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <strong>Bases de Datos y Conexiones — Programación 3</strong><br />
+        <small>Sección 1 · Lenguajes y conexión a bases de datos.</small>
+      </div>
+      <nav class="footer__links" aria-label="Enlaces del pie">
+        <a href="index.html">Inicio</a>
+        <a href="lenguajes.html">Lenguajes</a>
+        <a href="motores.html">Motores &amp; ORMs</a>
+        <a href="codigo.html">Código</a>
+        <a href="glosario.html">Glosario</a>
+      </nav>
+    </div>
+    <div class="container" style="margin-top:18px;">
+      <small>© 2026 · Desarrollado por <strong>Jorge Exequiel Lazarte</strong> · Material académico con fines educativos — Programación 3.</small>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

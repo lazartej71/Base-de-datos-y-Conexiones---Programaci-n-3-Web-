@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Glosario de términos: driver, ORM, motor, conexión, pool, API REST, SQL, NoSQL, ACID y más." />
+  <title>Glosario · Programación 3</title>
+  <script>(function(){try{var t=localStorage.getItem("tp-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__logo">DB</span>
+        <span>Bases de Datos<span class="brand__sub">Programación 3</span></span>
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="lenguajes.html">Lenguajes</a></li>
+        <li><a href="motores.html">Motores &amp; ORMs</a></li>
+        <li><a href="codigo.html">Código</a></li>
+        <li><a href="glosario.html" class="is-active">Glosario</a></li>
+      </ul>
+      <button class="icon-btn theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <button class="icon-btn nav__burger" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow reveal">Apéndice</span>
+      <h1 class="reveal" data-delay="60">Glosario de términos</h1>
+      <p class="lead reveal" data-delay="120">
+        Definiciones breves y precisas de los conceptos empleados en el trabajo, ordenadas para
+        servir de referencia rápida.
+      </p>
+    </div>
+  </header>
+
+  <section class="section">
+    <div class="container">
+      <dl class="glossary">
+        <div class="glossary__item reveal">
+          <dt>Driver (conector)</dt>
+          <dd>Biblioteca que traduce las instrucciones de un lenguaje de programación al protocolo nativo de un motor de base de datos, gestionando la sesión y devolviendo los resultados. Ej.: <code>libpq</code>, <code>psycopg2</code>, JDBC, Npgsql.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Motor (SGBD / SGBDR)</dt>
+          <dd>Sistema de Gestión de Bases de Datos: software que almacena, organiza, asegura y recupera datos, y ejecuta las consultas. Si es relacional se denomina SGBDR. Ej.: PostgreSQL, MySQL, SQLite, Cassandra.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Conexión</dt>
+          <dd>Canal de comunicación activo entre una aplicación y un motor de base de datos. Consume recursos del servidor, por lo que debe abrirse, usarse y cerrarse de forma controlada.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Pool de conexiones</dt>
+          <dd>Conjunto de conexiones previamente abiertas que se reutilizan entre distintas solicitudes, en lugar de crear y destruir una conexión por cada consulta. Mejora el rendimiento y limita la carga sobre el motor.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>ORM (Object-Relational Mapper)</dt>
+          <dd>Capa de software que mapea tablas de una base relacional a objetos/clases del lenguaje, permitiendo consultar y manipular datos sin escribir SQL manualmente. Ej.: Prisma, Entity Framework, Hibernate, SQLAlchemy.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>SQL (Structured Query Language)</dt>
+          <dd>Lenguaje declarativo estándar para definir, consultar y manipular datos en bases relacionales. No es un motor, sino el idioma que los motores relacionales interpretan.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>NoSQL</dt>
+          <dd>Conjunto de bases de datos no relacionales (documentales, clave-valor, columnares, de grafos) pensadas para escalabilidad y flexibilidad de esquema. Ej.: Cassandra (columnar), MongoDB (documental).</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Consulta parametrizada</dt>
+          <dd>Sentencia SQL en la que los valores se envían por separado mediante marcadores (<code>@p</code>, <code>$1</code>, <code>%s</code>, <code>?</code>). El driver los escapa, lo que previene la <em>inyección SQL</em>.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Inyección SQL</dt>
+          <dd>Vulnerabilidad que permite a un atacante alterar una consulta insertando código SQL malicioso a través de la entrada del usuario. Se mitiga con consultas parametrizadas y validación.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>API REST</dt>
+          <dd>Interfaz de programación que expone recursos a través de HTTP usando sus métodos (<code>GET</code>, <code>POST</code>, <code>PUT</code>, <code>DELETE</code>). Es la capa que, en una arquitectura web, accede a la base de datos en nombre del cliente.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>HTTP (HyperText Transfer Protocol)</dt>
+          <dd>Protocolo de la capa de aplicación que transporta peticiones y respuestas entre cliente y servidor. No accede a la base de datos: solo comunica.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Modelo cliente-servidor</dt>
+          <dd>Arquitectura en la que un <em>cliente</em> solicita servicios o datos y un <em>servidor</em> los provee. Es el patrón sobre el que operan HTTP y la mayoría de los motores en red.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>ACID</dt>
+          <dd>Propiedades que garantizan transacciones fiables: <strong>A</strong>tomicidad, <strong>C</strong>onsistencia, <strong>A</strong>islamiento (Isolation) y <strong>D</strong>urabilidad. Características típicas de los motores relacionales.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Cursor</dt>
+          <dd>Objeto que ejecuta consultas y permite recorrer el conjunto de resultados fila por fila. Central en la DB-API de Python y en muchos drivers.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Transacción</dt>
+          <dd>Conjunto de operaciones que se ejecutan como una unidad indivisible: o se confirman todas (<code>COMMIT</code>) o se revierten todas (<code>ROLLBACK</code>).</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Motor embebido</dt>
+          <dd>Motor que no funciona como servicio independiente sino como biblioteca incrustada en la aplicación, almacenando los datos localmente (a menudo en un único archivo). Ej.: SQLite.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Variable de entorno</dt>
+          <dd>Valor de configuración definido fuera del código (en el sistema operativo o en un archivo <code>.env</code>), usado para mantener credenciales y secretos fuera del código fuente.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>JSON (JavaScript Object Notation)</dt>
+          <dd>Formato de intercambio de datos ligero y legible, basado en pares clave-valor. Es la representación habitual de las respuestas de las APIs REST.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Stack / Entorno de desarrollo</dt>
+          <dd>Conjunto de tecnologías que trabajan juntas para ejecutar una aplicación. Un paquete como XAMPP agrupa servidor web, motor de base de datos e intérpretes en una sola instalación.</dd>
+        </div>
+        <div class="glossary__item reveal">
+          <dt>Frontend / Backend</dt>
+          <dd>El <em>frontend</em> es la parte visible que se ejecuta en el cliente (HTML, CSS, JS); el <em>backend</em> es la parte de servidor que contiene la lógica y accede a la base de datos.</dd>
+        </div>
+      </dl>
+
+      <div class="btn-row reveal" style="margin-top:2.5rem;">
+        <a href="index.html" class="btn btn--primary">Volver al inicio</a>
+        <a href="codigo.html" class="btn btn--ghost">← Volver al código</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <strong>Bases de Datos y Conexiones — Programación 3</strong><br />
+        <small>Glosario de términos técnicos.</small>
+      </div>
+      <nav class="footer__links" aria-label="Enlaces del pie">
+        <a href="index.html">Inicio</a>
+        <a href="lenguajes.html">Lenguajes</a>
+        <a href="motores.html">Motores &amp; ORMs</a>
+        <a href="codigo.html">Código</a>
+        <a href="glosario.html">Glosario</a>
+      </nav>
+    </div>
+    <div class="container" style="margin-top:18px;">
+      <small>© 2026 · Desarrollado por <strong>Jorge Exequiel Lazarte</strong> · Material académico con fines educativos — Programación 3.</small>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

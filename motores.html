@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Sección 2: definición, tipo, modelo de datos, casos de uso, ventajas y desventajas de motores, ORMs y herramientas. Incluye tabla comparativa." />
+  <title>Motores, ORMs y herramientas · Programación 3</title>
+  <script>(function(){try{var t=localStorage.getItem("tp-theme")||(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.setAttribute("data-theme",t);}catch(e){}})();</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <div class="progress-bar" aria-hidden="true"></div>
+
+  <nav class="nav" aria-label="Navegación principal">
+    <div class="nav__inner">
+      <a href="index.html" class="brand">
+        <span class="brand__logo">DB</span>
+        <span>Bases de Datos<span class="brand__sub">Programación 3</span></span>
+      </a>
+      <ul class="nav__links" id="navLinks">
+        <li><a href="index.html">Inicio</a></li>
+        <li><a href="lenguajes.html">Lenguajes</a></li>
+        <li><a href="motores.html" class="is-active">Motores &amp; ORMs</a></li>
+        <li><a href="codigo.html">Código</a></li>
+        <li><a href="glosario.html">Glosario</a></li>
+      </ul>
+      <button class="icon-btn theme-toggle" aria-label="Cambiar tema claro/oscuro" title="Cambiar tema">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+      </button>
+      <button class="icon-btn nav__burger" aria-label="Abrir menú" aria-expanded="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"></line><line x1="3" y1="12" x2="21" y2="12"></line><line x1="3" y1="18" x2="21" y2="18"></line></svg>
+      </button>
+    </div>
+  </nav>
+
+  <header class="page-head">
+    <div class="container">
+      <span class="eyebrow reveal">Sección 2</span>
+      <h1 class="reveal" data-delay="60">Motores, ORMs y herramientas de gestión</h1>
+      <p class="lead reveal" data-delay="120">
+        Esta sección define cada tecnología, indica su <strong>tipo</strong> (motor, lenguaje de
+        consulta, ORM, cliente gráfico o entorno), su <strong>modelo de datos</strong>, sus
+        <strong>casos de uso</strong> y sus <strong>ventajas y desventajas</strong>. Cierra con una
+        <strong>tabla comparativa</strong> que clasifica todas las herramientas.
+      </p>
+    </div>
+  </header>
+
+  <div class="container section">
+    <div class="with-toc">
+      <aside class="toc" aria-label="Índice de la sección">
+        <h4>En esta página</h4>
+        <ul>
+          <li><a href="#intro">Introducción</a></li>
+          <li><a href="#sql">SQL</a></li>
+          <li><a href="#mysql">MySQL</a></li>
+          <li><a href="#postgresql">PostgreSQL</a></li>
+          <li><a href="#mariadb">MariaDB</a></li>
+          <li><a href="#sqlite">SQLite</a></li>
+          <li><a href="#cassandra">Cassandra</a></li>
+          <li><a href="#prisma">Prisma (ORM)</a></li>
+          <li><a href="#heidisql">HeidiSQL</a></li>
+          <li><a href="#xampp">XAMPP</a></li>
+          <li><a href="#jsonserver">json-server</a></li>
+          <li><a href="#tabla">Tabla comparativa</a></li>
+          <li><a href="#conclusion">Conclusión</a></li>
+        </ul>
+      </aside>
+
+      <main>
+        <section id="intro" class="stack reveal">
+          <h2>Introducción</h2>
+          <p>
+            Al hablar de “bases de datos” se mezclan a menudo conceptos de naturaleza muy distinta.
+            Un <strong>lenguaje de consulta</strong> (SQL) no es lo mismo que un <strong>motor</strong>
+            (MySQL, PostgreSQL); un <strong>ORM</strong> (Prisma) no es un motor sino una capa de
+            abstracción; un <strong>cliente gráfico</strong> (HeidiSQL) solo administra; un
+            <strong>entorno</strong> (XAMPP) empaqueta varios programas; y <strong>json-server</strong>
+            no es una base de datos real sino una API REST simulada sobre un archivo JSON.
+          </p>
+          <p>
+            A continuación se analiza cada tecnología por separado y, al final, se las clasifica en
+            una tabla por <strong>categoría</strong>, <strong>modelo</strong>, <strong>licencia</strong>
+            y <strong>uso típico</strong>.
+          </p>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="sql" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-azuresqldatabase-original colored"></i> SQL</h2>
+            <span class="tag tag--lang">Lenguaje de consulta</span>
+          </div>
+          <p>
+            <strong>SQL (Structured Query Language)</strong> es un <strong>lenguaje declarativo</strong>
+            estandarizado (ISO/ANSI) para definir, consultar y manipular datos en bases relacionales.
+            No es un motor ni un programa: es el <em>idioma</em> que los motores relacionales entienden.
+            Se divide en sublenguajes: <strong>DDL</strong> (definición: <code>CREATE</code>),
+            <strong>DML</strong> (manipulación: <code>SELECT</code>, <code>INSERT</code>),
+            <strong>DCL</strong> (control: <code>GRANT</code>) y <strong>TCL</strong> (transacciones:
+            <code>COMMIT</code>).
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Lenguaje de consulta declarativo (estándar).</dd></div>
+              <div><dt>Modelo</dt><dd>Relacional (tablas, filas, columnas, relaciones).</dd></div>
+              <div><dt>Casos de uso</dt><dd>Toda interacción con motores relacionales: consultas, reportes, definición de esquemas.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Estándar y portable entre motores.</li><li>Declarativo: se describe el “qué”, no el “cómo”.</li><li>Muy maduro y documentado.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Pequeñas diferencias de dialecto entre motores.</li><li>Menos natural para datos jerárquicos/no estructurados.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="mysql" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-mysql-plain colored"></i> MySQL</h2>
+            <span class="tag tag--rel">Motor relacional</span>
+          </div>
+          <p>
+            <strong>MySQL</strong> es un <strong>sistema de gestión de bases de datos relacionales
+            (SGBDR)</strong> de código abierto, propiedad de Oracle. Es uno de los motores más usados
+            en aplicaciones web por su rapidez, sencillez y enorme ecosistema (es la “M” del clásico
+            stack LAMP/XAMPP).
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Motor (SGBDR) cliente-servidor.</dd></div>
+              <div><dt>Modelo</dt><dd>Relacional. Usa SQL como lenguaje de consulta.</dd></div>
+              <div><dt>Casos de uso</dt><dd>Sitios y aplicaciones web, CMS (WordPress), e-commerce, sistemas transaccionales medianos.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Rápido y fácil de administrar.</li><li>Comunidad enorme y mucho hosting.</li><li>Replicación y clustering disponibles.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Históricamente menos estricto con el estándar SQL.</li><li>Algunas funciones avanzadas llegaron tarde frente a PostgreSQL.</li><li>Licenciamiento dual gestionado por Oracle.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="postgresql" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-postgresql-plain colored"></i> PostgreSQL</h2>
+            <span class="tag tag--rel">Motor objeto-relacional</span>
+          </div>
+          <p>
+            <strong>PostgreSQL</strong> es un motor <strong>objeto-relacional</strong> de código
+            abierto, reconocido por su <strong>rigor con el estándar SQL</strong>, su robustez
+            transaccional (ACID) y su extensibilidad. Soporta tipos avanzados como <code>JSONB</code>,
+            arreglos, búsquedas geográficas (PostGIS) y tipos definidos por el usuario.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Motor (SGBD objeto-relacional) cliente-servidor.</dd></div>
+              <div><dt>Modelo</dt><dd>Relacional con extensiones (documentos JSONB, tipos personalizados).</dd></div>
+              <div><dt>Casos de uso</dt><dd>Aplicaciones con lógica compleja, integridad estricta, datos geoespaciales o híbridos relacional/JSON.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Muy fiel al estándar SQL y altamente extensible.</li><li>Excelente integridad y concurrencia (MVCC).</li><li>Soporte nativo de JSON/JSONB.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Curva de aprendizaje y ajuste algo mayor.</li><li>Consumo de recursos superior en cargas simples.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="mariadb" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-mariadb-plain colored"></i> MariaDB</h2>
+            <span class="tag tag--rel">Motor relacional</span>
+          </div>
+          <p>
+            <strong>MariaDB</strong> es un motor relacional de código abierto creado como
+            <strong>bifurcación (fork) de MySQL</strong> por sus desarrolladores originales tras la
+            adquisición por parte de Oracle. Mantiene una alta <strong>compatibilidad</strong> con
+            MySQL (mismo protocolo y sintaxis casi idéntica) y añade mejoras de rendimiento y motores
+            de almacenamiento adicionales.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Motor (SGBDR) cliente-servidor; fork de MySQL.</dd></div>
+              <div><dt>Modelo</dt><dd>Relacional. Compatible con SQL y con drivers de MySQL.</dd></div>
+              <div><dt>Casos de uso</dt><dd>Reemplazo directo (drop-in) de MySQL buscando licencia totalmente libre y mejoras de rendimiento.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Licencia 100% libre (GPL) y gobernanza comunitaria.</li><li>Compatible con MySQL: migración sencilla.</li><li>Motores de almacenamiento adicionales.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Divergencias crecientes con MySQL en versiones nuevas.</li><li>Algunas funciones específicas no son intercambiables.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="sqlite" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-sqlite-plain colored"></i> SQLite</h2>
+            <span class="tag tag--rel">Motor embebido</span>
+          </div>
+          <p>
+            <strong>SQLite</strong> es un motor relacional <strong>embebido</strong>: no funciona como
+            un servidor independiente, sino como una <strong>biblioteca</strong> que se incrusta en la
+            aplicación y almacena toda la base de datos en un <strong>único archivo</strong>. No
+            requiere instalación ni administración de servidor, por lo que es ideal para aplicaciones
+            de escritorio, móviles y prototipos.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Motor relacional embebido (sin servidor, “serverless”).</dd></div>
+              <div><dt>Modelo</dt><dd>Relacional. Subconjunto amplio de SQL.</dd></div>
+              <div><dt>Casos de uso</dt><dd>Apps móviles (Android/iOS), aplicaciones de escritorio, prototipos, almacenamiento local y testing.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Cero configuración; toda la BD en un archivo.</li><li>Muy liviano y portátil.</li><li>Incluido de fábrica en muchos lenguajes (p. ej. Python).</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Concurrencia de escritura limitada.</li><li>No apto para grandes cargas multiusuario en red.</li><li>Tipado dinámico más laxo.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="cassandra" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-cassandra-plain colored"></i> Apache Cassandra</h2>
+            <span class="tag tag--nosql">NoSQL columnar</span>
+          </div>
+          <p>
+            <strong>Apache Cassandra</strong> es una base de datos <strong>NoSQL distribuida</strong>
+            de tipo <strong>columnar ancha (wide-column)</strong>, diseñada para manejar volúmenes
+            masivos de datos con <strong>alta disponibilidad</strong> y <strong>escalabilidad
+            horizontal</strong>, sin punto único de falla. Su arquitectura es de pares (peer-to-peer):
+            no hay nodo maestro, y los datos se replican entre múltiples nodos y centros de datos.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Motor NoSQL distribuido (wide-column store).</dd></div>
+              <div><dt>Modelo</dt><dd>Columnar ancho. Se consulta con CQL (Cassandra Query Language, parecido a SQL).</dd></div>
+              <div><dt>Casos de uso</dt><dd>Big data, series temporales, IoT, mensajería, registros de eventos a gran escala.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Escala horizontalmente de forma lineal.</li><li>Alta disponibilidad y tolerancia a fallos.</li><li>Escrituras muy rápidas y distribuidas.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Consistencia eventual (no ACID por defecto).</li><li>No soporta JOINs ni transacciones complejas.</li><li>El modelo se diseña en función de las consultas, no al revés.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="prisma" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-prisma-plain colored"></i> Prisma</h2>
+            <span class="tag tag--tool">ORM</span>
+          </div>
+          <p>
+            <strong>Prisma</strong> es un <strong>ORM (Object-Relational Mapper)</strong> moderno para
+            JavaScript y TypeScript (Node.js). <strong>No es un motor de base de datos</strong>: es una
+            <strong>capa de abstracción</strong> que permite trabajar con la base mediante objetos y
+            métodos tipados en lugar de escribir SQL a mano. A partir de un <em>schema</em> declarativo
+            genera un cliente con autocompletado y seguridad de tipos, y gestiona migraciones.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>ORM / capa de acceso a datos (no es un motor).</dd></div>
+              <div><dt>Modelo</dt><dd>Trabaja sobre motores relacionales (PostgreSQL, MySQL, SQLite, SQL Server) y algunos NoSQL (MongoDB).</dd></div>
+              <div><dt>Casos de uso</dt><dd>Backends Node.js/TypeScript que buscan productividad, tipado fuerte y migraciones controladas.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Tipado seguro y autocompletado (TypeScript).</li><li>Migraciones declarativas y reproducibles.</li><li>Abstrae el SQL y reduce errores.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Capa extra de abstracción (posible sobrecarga).</li><li>Consultas muy específicas pueden requerir SQL crudo.</li><li>Atado al ecosistema Node.js.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="heidisql" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;">🐬 HeidiSQL</h2>
+            <span class="tag tag--tool">Cliente gráfico</span>
+          </div>
+          <p>
+            <strong>HeidiSQL</strong> es un <strong>cliente de administración gráfico</strong> (GUI)
+            gratuito para Windows. <strong>No almacena datos</strong>: se <em>conecta</em> a motores
+            como MySQL, MariaDB, PostgreSQL o SQL Server para que el usuario pueda explorar tablas,
+            ejecutar consultas SQL, editar registros, exportar/importar datos y gestionar usuarios de
+            forma visual.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Cliente / herramienta de administración (GUI).</dd></div>
+              <div><dt>Modelo</dt><dd>Agnóstico: opera sobre motores relacionales existentes.</dd></div>
+              <div><dt>Casos de uso</dt><dd>Administrar bases de datos sin escribir todo a mano: explorar, consultar, migrar y respaldar.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Gratuito, liviano e intuitivo.</li><li>Soporta varios motores a la vez.</li><li>Editor SQL con utilidades visuales.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Principalmente para Windows.</li><li>Es solo cliente: no provee el motor.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="xampp" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;">📦 XAMPP</h2>
+            <span class="tag tag--tool">Entorno / stack</span>
+          </div>
+          <p>
+            <strong>XAMPP</strong> es un <strong>paquete o entorno de desarrollo</strong> que reúne, en
+            un solo instalador, varios programas independientes: el servidor web <strong>Apache</strong>,
+            el motor <strong>MariaDB/MySQL</strong>, el intérprete <strong>PHP</strong> y
+            <strong>Perl</strong> (de ahí la sigla X-A-M-P-P, multiplataforma). <strong>No es una base
+            de datos</strong>: es un <em>stack</em> preconfigurado para montar rápidamente un entorno
+            local de pruebas.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Entorno / distribución de stack (no es un motor).</dd></div>
+              <div><dt>Modelo</dt><dd>Incluye un motor relacional (MariaDB/MySQL) entre sus componentes.</dd></div>
+              <div><dt>Casos de uso</dt><dd>Levantar rápido un servidor local Apache + PHP + MySQL para desarrollo y aprendizaje.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Instalación todo-en-uno y multiplataforma.</li><li>Ideal para entornos locales y didácticos.</li><li>Incluye phpMyAdmin para administrar la BD.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>Pensado para desarrollo, no para producción.</li><li>Configuración por defecto poco segura.</li></ul></div>
+            </div>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="jsonserver" class="stack reveal">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+            <h2 style="margin:0;"><i class="devicon-json-plain colored"></i> json-server</h2>
+            <span class="tag tag--tool">API REST simulada</span>
+          </div>
+          <p>
+            <strong>json-server</strong> es una herramienta de Node.js que crea una <strong>API REST
+            completa de forma simulada</strong> a partir de un simple archivo <code>db.json</code>.
+            <strong>No es una base de datos real</strong> ni un motor: lee y escribe sobre ese JSON y
+            expone automáticamente endpoints (<code>GET</code>, <code>POST</code>, <code>PUT</code>,
+            <code>DELETE</code>). Es muy útil para <strong>prototipar el frontend</strong> antes de que
+            el backend real exista.
+          </p>
+          <div class="card">
+            <dl class="deflist">
+              <div><dt>Tipo</dt><dd>Mock de API REST sobre un archivo JSON (herramienta de desarrollo).</dd></div>
+              <div><dt>Modelo</dt><dd>Documental simple (colecciones JSON), sin SQL.</dd></div>
+              <div><dt>Casos de uso</dt><dd>Prototipos, demos, pruebas de frontend, talleres y enseñanza de consumo de APIs.</dd></div>
+            </dl>
+            <div class="pros-cons">
+              <div class="pros"><h4>Ventajas</h4><ul><li>Cero código: API lista en segundos.</li><li>Soporta filtros, paginación y relaciones básicas.</li><li>Perfecto para desacoplar frontend del backend.</li></ul></div>
+              <div class="cons"><h4>Desventajas</h4><ul><li>No es persistencia robusta ni concurrente.</li><li>Sin autenticación ni validaciones reales.</li><li>Solo para desarrollo, nunca producción.</li></ul></div>
+            </div>
+          </div>
+          <div class="callout callout--info">
+            <span class="callout__icon">⌨️</span>
+            <p>En la <a href="codigo.html#jsonserver">Sección 3</a> se incluye un <code>db.json</code> de ejemplo, el comando para levantarlo y su consumo desde el frontend con <code>fetch</code>.</p>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="tabla" class="stack reveal">
+          <h2>Tabla comparativa</h2>
+          <p>
+            La siguiente tabla clasifica cada tecnología según su <strong>categoría</strong>,
+            <strong>modelo de datos</strong>, <strong>licencia</strong> y <strong>uso típico</strong>,
+            evidenciando que pertenecen a planos conceptuales distintos.
+          </p>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Tecnología</th>
+                  <th>Categoría</th>
+                  <th>Modelo de datos</th>
+                  <th>Licencia</th>
+                  <th>Uso típico</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>SQL</strong></td>
+                  <td>Lenguaje de consulta</td>
+                  <td>Relacional</td>
+                  <td>Estándar ISO/ANSI</td>
+                  <td>Consultar y definir datos en motores relacionales</td>
+                </tr>
+                <tr>
+                  <td><strong>MySQL</strong></td>
+                  <td>Motor (SGBDR)</td>
+                  <td>Relacional</td>
+                  <td>GPL / comercial (Oracle)</td>
+                  <td>Aplicaciones web, CMS, e-commerce</td>
+                </tr>
+                <tr>
+                  <td><strong>PostgreSQL</strong></td>
+                  <td>Motor (objeto-relacional)</td>
+                  <td>Relacional + JSON</td>
+                  <td>PostgreSQL License (libre)</td>
+                  <td>Sistemas con integridad estricta y datos complejos</td>
+                </tr>
+                <tr>
+                  <td><strong>MariaDB</strong></td>
+                  <td>Motor (SGBDR)</td>
+                  <td>Relacional</td>
+                  <td>GPL (libre)</td>
+                  <td>Reemplazo libre de MySQL</td>
+                </tr>
+                <tr>
+                  <td><strong>SQLite</strong></td>
+                  <td>Motor embebido</td>
+                  <td>Relacional</td>
+                  <td>Dominio público</td>
+                  <td>Apps móviles/escritorio, prototipos, local</td>
+                </tr>
+                <tr>
+                  <td><strong>Cassandra</strong></td>
+                  <td>Motor NoSQL distribuido</td>
+                  <td>Columnar ancho (wide-column)</td>
+                  <td>Apache 2.0 (libre)</td>
+                  <td>Big data, IoT, alta disponibilidad a escala</td>
+                </tr>
+                <tr>
+                  <td><strong>Prisma</strong></td>
+                  <td>ORM</td>
+                  <td>Capa sobre relacional/NoSQL</td>
+                  <td>Apache 2.0 (libre)</td>
+                  <td>Acceso a datos tipado en Node.js/TypeScript</td>
+                </tr>
+                <tr>
+                  <td><strong>HeidiSQL</strong></td>
+                  <td>Cliente gráfico (GUI)</td>
+                  <td>Agnóstico (administra motores)</td>
+                  <td>GPL (libre)</td>
+                  <td>Administrar y consultar bases relacionales</td>
+                </tr>
+                <tr>
+                  <td><strong>XAMPP</strong></td>
+                  <td>Entorno / stack</td>
+                  <td>Incluye motor relacional</td>
+                  <td>GPL (libre)</td>
+                  <td>Entorno local Apache + PHP + MySQL/MariaDB</td>
+                </tr>
+                <tr>
+                  <td><strong>json-server</strong></td>
+                  <td>API REST simulada (mock)</td>
+                  <td>Documental simple (JSON)</td>
+                  <td>MIT (libre)</td>
+                  <td>Prototipado de frontend y pruebas</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <hr class="divider" />
+
+        <section id="conclusion" class="stack reveal">
+          <h2>Conclusión</h2>
+          <p>
+            Las tecnologías analizadas no compiten todas entre sí: ocupan <strong>roles
+            complementarios</strong>. SQL es el <em>lenguaje</em>; MySQL, PostgreSQL, MariaDB y SQLite
+            son <em>motores relacionales</em> (el último, embebido); Cassandra es un <em>motor NoSQL
+            columnar</em> orientado a la escala; Prisma es un <em>ORM</em> que abstrae el acceso;
+            HeidiSQL es un <em>cliente</em> de administración; XAMPP es un <em>entorno</em> que empaqueta
+            varios componentes; y json-server es una <em>API REST simulada</em> para desarrollo.
+          </p>
+          <p>
+            La elección correcta depende del problema: integridad y consultas complejas favorecen a
+            PostgreSQL; simplicidad web a MySQL/MariaDB; portabilidad local a SQLite; escala masiva a
+            Cassandra; y productividad de desarrollo a ORMs como Prisma. Comprender estas categorías
+            evita decisiones de arquitectura erróneas.
+          </p>
+          <div class="btn-row" style="justify-content:flex-start;">
+            <a href="codigo.html" class="btn btn--primary">Siguiente: Implementación de código →</a>
+            <a href="lenguajes.html" class="btn btn--ghost">← Volver a Lenguajes</a>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="container footer__grid">
+      <div>
+        <strong>Bases de Datos y Conexiones — Programación 3</strong><br />
+        <small>Sección 2 · Motores, ORMs y herramientas de gestión.</small>
+      </div>
+      <nav class="footer__links" aria-label="Enlaces del pie">
+        <a href="index.html">Inicio</a>
+        <a href="lenguajes.html">Lenguajes</a>
+        <a href="motores.html">Motores &amp; ORMs</a>
+        <a href="codigo.html">Código</a>
+        <a href="glosario.html">Glosario</a>
+      </nav>
+    </div>
+    <div class="container" style="margin-top:18px;">
+      <small>© 2026 · Desarrollado por <strong>Jorge Exequiel Lazarte</strong> · Material académico con fines educativos — Programación 3.</small>
+    </div>
+  </footer>
+
+  <button class="to-top" aria-label="Volver arriba">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="18 15 12 9 6 15"></polyline></svg>
+  </button>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,38 @@
+# Sistema operativo
+.DS_Store
+._*
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# Editores / IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Node / json-server
+node_modules/
+npm-debug.log*
+yarn-error.log*
+package-lock.json
+
+# Credenciales y entorno (nunca subir)
+.env
+.env.*
+*.local
+
+# Asistentes de IA / config local (no forma parte del trabajo)
+.claude/
+.cursor/
+.aider*
+CLAUDE.md
+.github/copilot-instructions.md
+
+# Temporales
+*.log
+*.tmp
+*.bak
+tmp/

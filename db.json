@@ -1,0 +1,13 @@
+{
+  "usuarios": [
+    { "id": 1, "nombre": "Ada Lovelace", "email": "ada@example.com", "activo": true },
+    { "id": 2, "nombre": "Alan Turing", "email": "alan@example.com", "activo": true },
+    { "id": 3, "nombre": "Grace Hopper", "email": "grace@example.com", "activo": false },
+    { "id": 4, "nombre": "Dennis Ritchie", "email": "dennis@example.com", "activo": true }
+  ],
+  "productos": [
+    { "id": 1, "titulo": "Teclado mecanico", "precio": 25000, "stock": 12 },
+    { "id": 2, "titulo": "Monitor 27 pulgadas", "precio": 180000, "stock": 5 },
+    { "id": 3, "titulo": "Mouse inalambrico", "precio": 14000, "stock": 30 }
+  ]
+}
