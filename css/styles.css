@@ -261,9 +261,6 @@ code { font-family: var(--font-mono); font-size: .9em; }
 .icon-btn:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--stamp); }
 .icon-btn:active { transform: translate(0, 0); box-shadow: 0 0 0 var(--stamp); }
 .icon-btn svg { width: 18px; height: 18px; }
-.theme-toggle .sun { display: none; }
-:root[data-theme="dark"] .theme-toggle .sun { display: block; }
-:root[data-theme="dark"] .theme-toggle .moon { display: none; }
 .nav__burger { display: none; }
 
 .hero {
@@ -602,6 +599,26 @@ tbody td strong { color: var(--text); font-family: var(--font-mono); font-size: 
 .footer small { color: var(--text-mut); }
 .footer__links { display: flex; gap: 18px; flex-wrap: wrap; }
 .footer__links a { font-family: var(--font-mono); color: var(--text-soft); font-size: .82rem; }
+.footer__bottom { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; margin-top: 22px; }
+.footer-theme {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: .78rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  color: var(--text-soft);
+  background: var(--surface);
+  border: var(--bw) solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 8px 13px;
+  cursor: pointer;
+  transition: transform var(--t-fast), box-shadow var(--t-fast), border-color var(--t-fast), color var(--t-fast);
+}
+.footer-theme:hover { transform: translate(-2px, -2px); box-shadow: 3px 3px 0 var(--stamp); border-color: var(--rule); color: var(--text); }
+.footer-theme svg { width: 16px; height: 16px; }
 
 @keyframes floatIn {
   from { opacity: 0; transform: translateY(16px); }

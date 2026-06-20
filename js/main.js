@@ -20,13 +20,12 @@
   })();
 
   document.addEventListener("DOMContentLoaded", function () {
-    const toggle = document.querySelector(".theme-toggle");
-    if (toggle) {
+    document.querySelectorAll(".theme-toggle").forEach(function (toggle) {
       toggle.addEventListener("click", function () {
         const current = root.getAttribute("data-theme");
         applyTheme(current === "dark" ? "light" : "dark");
       });
-    }
+    });
 
     const burger = document.querySelector(".nav__burger");
     const links = document.querySelector(".nav__links");
